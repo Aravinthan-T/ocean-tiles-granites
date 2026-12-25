@@ -12,7 +12,14 @@ function initProductImageSliders() {
       return; // nothing to navigate, leave the single image as-is
     }
 
-    let current = 0;
+    let current = [...slides].findIndex((slide) =>
+      slide.classList.contains("active"),
+    );
+    if (current < 0) current = 0;
+
+    if (container.closest(".product-panel.active")) {
+      loadProductImage(slides[current].querySelector("img"));
+    }
 
     function goTo(index) {
       slides[current].classList.remove("active");
@@ -22,6 +29,7 @@ function initProductImageSliders() {
 
       slides[current].classList.add("active");
       dots[current]?.classList.add("active");
+      loadProductImage(slides[current].querySelector("img"));
     }
 
     prevBtn?.addEventListener("click", () => goTo(current - 1));
