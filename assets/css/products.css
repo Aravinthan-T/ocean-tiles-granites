@@ -172,6 +172,7 @@
   content: "";
   position: absolute;
   inset: 0;
+  z-index: 2;
   background: linear-gradient(
     180deg,
     rgba(17, 24, 39, 0) 60%,
@@ -209,6 +210,10 @@
 @media (max-width: 768px) {
   .products-section {
     padding: 70px 0;
+  }
+
+  .product-panel > .row {
+    --bs-gutter-x: 1.5rem;
   }
 
   .section-header h2 {
@@ -254,27 +259,6 @@
 /* =========================================
         PANEL IMAGE SLIDER
 ========================================= */
-
-.panel-image {
-  position: relative;
-  border-radius: 20px;
-  overflow: hidden;
-  box-shadow: 0 20px 50px rgba(17, 24, 39, 0.15);
-  height: 420px;
-}
-
-.panel-image::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  background: linear-gradient(
-    180deg,
-    rgba(17, 24, 39, 0) 60%,
-    rgba(17, 24, 39, 0.25) 100%
-  );
-  pointer-events: none;
-}
 
 .panel-slide {
   position: absolute;

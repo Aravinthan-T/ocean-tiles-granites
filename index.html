@@ -11,6 +11,24 @@
       name="description"
       content="Ocean Tiles and Granites offers premium tiles, granites, ceramics, sanitaryware and modular kitchen solutions."
     />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:title"
+      content="Ocean Tiles and Granites | Tiles, Granites & Modular Kitchen"
+    />
+    <meta
+      property="og:description"
+      content="Ocean Tiles and Granites offers premium tiles, granites, ceramics, sanitaryware and modular kitchen solutions."
+    />
+    <meta name="twitter:card" content="summary" />
+    <meta
+      name="twitter:title"
+      content="Ocean Tiles and Granites | Tiles, Granites & Modular Kitchen"
+    />
+    <meta
+      name="twitter:description"
+      content="Ocean Tiles and Granites offers premium tiles, granites, ceramics, sanitaryware and modular kitchen solutions."
+    />
 
     <!-- Fonts -->
     <link
@@ -67,31 +85,28 @@
   </head>
 
   <body>
-    <!-- Navbar -->
-    <div id="navbar"></div>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
 
-    <!-- Hero -->
-    <div id="hero"></div>
+    <header>
+      <div id="navbar"></div>
+    </header>
 
-    <!-- Brands -->
-    <div id="brands"></div>
+    <main id="main-content">
+      <div id="hero"></div>
 
-    <!-- Products -->
-    <div id="products"></div>
+      <div id="brands"></div>
 
-    <!-- Benefits -->
-    <div id="benefits"></div>
+      <div id="products"></div>
 
-    <!-- About -->
-    <div id="about"></div>
+      <div id="benefits"></div>
 
-    <!-- Process -->
-    <div id="process"></div>
+      <div id="about"></div>
 
-    <!-- FAQ -->
-    <div id="faq"></div>
+      <div id="process"></div>
 
-    <!-- Footer -->
+      <div id="faq"></div>
+    </main>
+
     <div id="footer"></div>
 
     <!-- Bootstrap -->
@@ -135,6 +150,8 @@
         if (typeof initProductTabs === "function") initProductTabs();
         if (typeof initProductImageSliders === "function")
           initProductImageSliders();
+      }).catch((error) => {
+        console.error("Page initialization failed:", error);
       });
     </script>
   </body>

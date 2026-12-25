@@ -7,15 +7,23 @@ function initHeroSlider() {
     return;
   }
 
-  let currentSlide = 0;
+  let currentSlide = [...slides].findIndex((slide) =>
+    slide.classList.contains("active"),
+  );
+  if (currentSlide < 0) currentSlide = 0;
+
   const INTERVAL = 2800;
   let timer = null;
 
   function goToSlide(index) {
-    slides[currentSlide].classList.remove("active");
-    indicators[currentSlide]?.classList.remove("active");
-
     currentSlide = index;
+    slides.forEach((slide, i) => {
+      slide.classList.toggle("active", i === currentSlide);
+    });
+    indicators.forEach((indicator, i) => {
+      indicator.classList.toggle("active", i === currentSlide);
+      indicator.setAttribute("aria-pressed", String(i === currentSlide));
+    });
 
     const nextImg = slides[currentSlide].querySelector("img");
     if (nextImg) {
@@ -41,6 +49,17 @@ function initHeroSlider() {
   indicators.forEach((ind, i) => {
     ind.addEventListener("click", () => {
       goToSlide(i);
+      startAutoplay();
+    });
+
+    ind.addEventListener("keydown", (event) => {
+      if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+
+      event.preventDefault();
+      const direction = event.key === "ArrowRight" ? 1 : -1;
+      const nextIndex = (i + direction + slides.length) % slides.length;
+      goToSlide(nextIndex);
+      indicators[nextIndex]?.focus();
       startAutoplay();
     });
   });

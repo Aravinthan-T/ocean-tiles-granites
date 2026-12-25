@@ -170,11 +170,19 @@
 .hero-indicator {
   width: 36px;
   height: 3px;
+  flex: 0 0 36px;
+  padding: 0;
+  border: 0;
   border-radius: 2px;
   background: rgba(255, 255, 255, 0.35);
   overflow: hidden;
   position: relative;
   cursor: pointer;
+}
+
+.hero-indicator:focus-visible {
+  outline: 2px solid var(--white);
+  outline-offset: 4px;
 }
 
 .hero-indicator::after {
@@ -235,7 +243,8 @@
   }
 
   .hero-btn {
-    width: 220px;
+    width: 100%;
+    max-width: 220px;
   }
 
   .hero-indicators {
@@ -244,6 +253,7 @@
 
   .hero-indicator {
     width: 26px;
+    flex-basis: 26px;
   }
 }
 

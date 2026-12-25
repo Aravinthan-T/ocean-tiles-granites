@@ -16,8 +16,12 @@ function initNavbarAutoClose() {
 }
 
 function initNavbarScrollspy() {
-  const sections = document.querySelectorAll("section[id]");
   const navLinks = document.querySelectorAll(".navbar-nav .nav-link");
+  const sections = [...navLinks]
+    .map((link) => link.getAttribute("href"))
+    .filter((href) => href?.startsWith("#"))
+    .map((href) => document.getElementById(href.slice(1)))
+    .filter(Boolean);
 
   if (!sections.length || !navLinks.length) {
     console.warn("initNavbarScrollspy: sections or nav links not found", {
@@ -30,29 +34,29 @@ function initNavbarScrollspy() {
   let ticking = false;
 
   function activateNavLink() {
-    const scrollY = window.scrollY;
     const navHeight = document.querySelector(".navbar")?.offsetHeight || 90;
-    const scrollBottom = scrollY + window.innerHeight;
+    const scrollBottom = window.scrollY + window.innerHeight;
     const pageBottom = document.documentElement.scrollHeight;
 
-    let currentSection = sections[0].getAttribute("id");
-
-    sections.forEach((section) => {
-      const sectionTop = section.offsetTop - navHeight - 20;
-      if (scrollY >= sectionTop) {
-        currentSection = section.getAttribute("id");
-      }
-    });
-
-    if (scrollBottom >= pageBottom - 2) {
-      currentSection = sections[sections.length - 1].getAttribute("id");
-    }
+    const activeSection =
+      scrollBottom >= pageBottom - 2
+        ? sections[sections.length - 1]
+        : sections.reduce((current, section) => {
+            return section.getBoundingClientRect().top <= navHeight + 20
+              ? section
+              : current;
+          }, sections[0]);
+    const currentSection = activeSection.id;
 
     navLinks.forEach((link) => {
-      link.classList.toggle(
-        "active",
-        link.getAttribute("href") === `#${currentSection}`,
-      );
+      const isActive = link.getAttribute("href") === `#${currentSection}`;
+      link.classList.toggle("active", isActive);
+
+      if (isActive) {
+        link.setAttribute("aria-current", "location");
+      } else {
+        link.removeAttribute("aria-current");
+      }
     });
   }
 

@@ -55,17 +55,28 @@ a {
   text-decoration: none;
 }
 
+.skip-link {
+  position: fixed;
+  top: 0.5rem;
+  left: 0.5rem;
+  z-index: 1001;
+  padding: 0.65rem 1rem;
+  transform: translateY(calc(-100% - 1rem));
+  background: var(--primary);
+  color: var(--white);
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+  color: var(--white);
+}
+
 img {
   max-width: 100%;
   display: block;
 }
 
-/* Fix anchor scrolling with fixed navbar */
-#home,
-#brands,
-#products,
-#faq,
-#about {
+section[id] {
   scroll-margin-top: var(--navbar-height);
 }
 
