@@ -4,7 +4,7 @@ footer {
 }
 
 .footer-top {
-  padding: 70px 0 45px;
+  padding: var(--section-space-compact) 0 2.5rem;
   background: #000;
 }
 
@@ -54,6 +54,26 @@ footer {
 .footer-links a:hover,
 .footer-contact a:hover {
   color: var(--secondary);
+}
+
+.footer-directions {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 4px;
+  color: var(--white);
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: color 0.25s ease;
+}
+
+.footer-directions:hover {
+  color: var(--secondary);
+}
+
+.footer-directions:focus-visible {
+  outline: 2px solid var(--secondary);
+  outline-offset: 4px;
 }
 
 .footer-contact li {
@@ -122,4 +142,10 @@ footer {
   margin: 0;
   font-size: 0.85rem;
   color: #8b8b8b;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .footer-directions {
+    transition: none;
+  }
 }

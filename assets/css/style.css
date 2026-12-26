@@ -17,7 +17,13 @@
 
   /* Effects */
   --shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
-  --navbar-height: 70px;
+  --navbar-height: 84px;
+  --anchor-scroll-gap: 1rem;
+  --navbar-scroll-offset: calc(
+    var(--navbar-height) + var(--anchor-scroll-gap)
+  );
+  --section-space-standard: clamp(3rem, 5.5vw, 5rem);
+  --section-space-compact: clamp(2.5rem, 4.5vw, 4rem);
 
   --transition: all 0.3s ease;
 }
@@ -30,6 +36,7 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: var(--navbar-scroll-offset);
   overflow-x: clip;
 }
 
@@ -74,14 +81,4 @@ a {
 img {
   max-width: 100%;
   display: block;
-}
-
-section[id] {
-  scroll-margin-top: var(--navbar-height);
-}
-
-@media (max-width: 991px) {
-  :root {
-    --navbar-height: 70px; /* mobile navbar renders shorter */
-  }
 }

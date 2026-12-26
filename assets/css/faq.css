@@ -3,13 +3,13 @@
    ================================ */
 
 .faq-section {
-  padding: 40px 0;
+  padding: var(--section-space-standard) 0;
   background: #f8f9fa;
 }
 
 .section-title {
   text-align: center;
-  margin-bottom: 50px;
+  margin-bottom: 2.5rem;
 }
 
 .section-title h2 {
@@ -28,35 +28,29 @@
    ================================ */
 .faq-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 22px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
   align-items: start;
 }
 
-/* ================================
-   Card
-   ================================ */
 .faq-card {
   position: relative;
   overflow: hidden;
-
-  background: #ffffff;
-  border: 1px solid #ececec;
-  border-radius: 20px;
-
-  cursor: pointer;
-
+  background: var(--white);
+  border: 1px solid #e7eaf0;
+  border-radius: 16px;
   opacity: 0;
-  animation: fadeInUp 0.8s ease forwards;
-
+  animation: fadeInUp 0.7s ease forwards;
   transition:
-    background 0.4s ease,
-    border-color 0.4s ease,
-    transform 0.4s ease,
-    box-shadow 0.4s ease;
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
 }
 
-/* Stagger entrance */
+.faq-section.gsap-enabled .faq-card {
+  opacity: 1;
+  animation: none;
+}
+
 .faq-card:nth-child(1) {
   animation-delay: 0.05s;
 }
@@ -81,172 +75,149 @@
 .faq-card:nth-child(8) {
   animation-delay: 0.4s;
 }
-.faq-card:nth-child(9) {
-  animation-delay: 0.45s;
-}
 
-/* Expanded */
 .faq-card.active {
-  grid-column: 1 / -1;
-  background: #0d1b33;
-  border-color: #0d1b33;
-  transform: none;
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+  border-color: var(--secondary);
+  box-shadow: 0 12px 32px rgba(13, 27, 51, 0.12);
 }
 
-/* ================================
-   Background Image (real element)
-   Shown ONLY while .active — no hover
-   ================================ */
 .faq-bg {
   position: absolute;
   inset: 0;
   background-size: cover;
   background-position: center;
   opacity: 0;
-  filter: brightness(0.4);
-  transition: opacity 0.35s ease;
-  z-index: 0;
+  transition: opacity 0.25s ease;
   pointer-events: none;
 }
 
 .faq-card.active .faq-bg {
-  opacity: 1;
-  filter: brightness(0.28);
+  opacity: 0.06;
 }
 
-/* Blue tint overlay on top of image */
-.faq-bg::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    135deg,
-    rgba(13, 110, 253, 0.75),
-    rgba(0, 0, 0, 0.55)
-  );
-}
-
-/* ================================
-   Content
-   ================================ */
 .faq-content {
   position: relative;
   z-index: 1;
+}
 
-  padding: 26px;
+.faq-question {
+  margin: 0;
+  font-size: inherit;
+}
 
+.faq-question-toggle {
   display: flex;
+  width: 100%;
+  min-height: 100px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 20px 22px;
+  border: 0;
+  background: transparent;
+  color: var(--black);
+  font-family: var(--font-primary);
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease;
+}
+
+.faq-question-toggle:focus-visible {
+  outline: 3px solid var(--secondary);
+  outline-offset: -4px;
+}
+
+.faq-card.active .faq-question-toggle {
+  background: #0d1b33;
+  color: var(--white);
+}
+
+.faq-question-copy {
+  display: flex;
+  min-width: 0;
   flex-direction: column;
-  min-height: 150px;
+  gap: 7px;
 }
 
-.faq-card.active .faq-content {
-  min-height: unset;
-  padding: 34px 30px;
-}
-
-/* Number */
 .faq-number {
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 2px;
-  color: #bbb;
-  margin-bottom: 14px;
-  transition: color 0.35s ease;
+  color: var(--secondary);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.8px;
 }
 
 .faq-card.active .faq-number {
-  color: rgba(255, 255, 255, 0.4);
+  color: #e6c45f;
 }
 
-/* Question */
-.faq-question {
-  font-size: 17px;
-  font-weight: 400;
-  line-height: 1.6;
-  color: #222;
-  padding-right: 44px;
-  transition: color 0.35s ease;
-}
-
-.faq-card.active .faq-question {
-  color: #fff;
-  font-size: 19px;
-}
-
-/* ================================
-   Expand Button
-   ================================ */
-.faq-expand-btn {
-  position: absolute;
-  top: 22px;
-  right: 22px;
-
-  width: 40px;
-  height: 40px;
-
-  border-radius: 50%;
-  border: none;
-  background: #fff;
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  color: #111;
+.faq-question-text {
   font-size: 16px;
+  font-weight: 500;
+  line-height: 1.5;
+}
 
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
-
-  z-index: 2;
-
+.faq-toggle-icon {
+  display: grid;
+  width: 38px;
+  height: 38px;
+  flex: 0 0 38px;
+  place-items: center;
+  border: 1px solid #e2e5eb;
+  border-radius: 50%;
+  color: var(--secondary);
   transition:
-    background 0.35s ease,
-    color 0.35s ease,
-    transform 0.4s ease;
+    color 0.25s ease,
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    transform 0.3s ease;
 }
 
-.faq-card.active .faq-expand-btn {
-  background: rgba(255, 255, 255, 0.15);
-  color: #fff;
-  transform: rotate(90deg);
+.faq-card.active .faq-toggle-icon {
+  transform: rotate(45deg);
+  border-color: rgba(255, 255, 255, 0.25);
+  background: rgba(255, 255, 255, 0.12);
+  color: var(--white);
 }
 
-/* Hover — arrow only, desktop only, collapsed cards only */
 @media (hover: hover) and (pointer: fine) {
-  .faq-card:not(.active):hover .faq-expand-btn {
-    background: #0d6efd;
-    color: #fff;
+  .faq-card:not(.active) .faq-question-toggle:hover {
+    background: #fbfaf6;
+  }
+
+  .faq-card:not(.active) .faq-question-toggle:hover .faq-toggle-icon {
     transform: rotate(45deg);
+    border-color: var(--secondary);
+    background: var(--secondary);
+    color: var(--white);
   }
 }
 
-/* ================================
-   Answer
-   ================================ */
 .faq-answer {
   max-height: 0;
   overflow: hidden;
-  transition: max-height 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  border-top: 1px solid transparent;
+  background: var(--white);
+  transition: max-height 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .faq-card.active .faq-answer {
   max-height: 600px;
-  margin-top: 20px;
+  border-top-color: #e7eaf0;
 }
 
 .faq-answer p {
   margin: 0;
+  padding: 18px 22px 24px;
+  color: var(--text);
   font-size: 14px;
   line-height: 1.8;
-  color: rgba(255, 255, 255, 0.7);
-
   opacity: 0;
-  transform: translateY(10px);
+  transform: translateY(12px);
   transition:
-    opacity 0.4s ease 0.2s,
-    transform 0.4s ease 0.2s;
+    opacity 0.3s ease 0.08s,
+    transform 0.3s ease 0.08s;
 }
 
 .faq-card.active .faq-answer p {
@@ -254,9 +225,86 @@
   transform: translateY(0);
 }
 
-/* ================================
-   Animation
-   ================================ */
+.faq-section.gsap-enabled .faq-answer {
+  height: 0;
+  max-height: none;
+  transition: none;
+}
+
+.faq-section.gsap-enabled .faq-card.active .faq-answer {
+  max-height: none;
+}
+
+.faq-section.gsap-enabled .faq-answer p,
+.faq-section.gsap-enabled .faq-card.active .faq-answer p {
+  transition: none;
+}
+
+.faq-contact-cta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-top: 34px;
+  padding: 24px 28px;
+  border: 1px solid #e7eaf0;
+  border-radius: 16px;
+  background: var(--white);
+}
+
+.faq-contact-cta h3 {
+  margin: 0 0 6px;
+  font-size: 19px;
+}
+
+.faq-contact-cta p {
+  margin: 0;
+  color: var(--text);
+  font-size: 14px;
+}
+
+.faq-contact-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.faq-contact-actions a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 16px;
+  border: 1px solid var(--secondary);
+  border-radius: 999px;
+  background: var(--secondary);
+  color: var(--white);
+  font-size: 13px;
+  font-weight: 600;
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease,
+    transform 0.25s ease;
+}
+
+.faq-contact-actions a:last-child {
+  background: transparent;
+  color: var(--primary);
+}
+
+.faq-contact-actions a:hover {
+  transform: translateY(-2px);
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--white);
+}
+
+.faq-contact-actions a:focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: 3px;
+}
+
 @keyframes fadeInUp {
   from {
     opacity: 0;
@@ -268,34 +316,78 @@
   }
 }
 
-/* ================================
-   Responsive
-   ================================ */
-@media (max-width: 992px) {
-  .faq-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-  .faq-card.active {
-    grid-column: 1 / -1;
-  }
-}
-
 @media (max-width: 768px) {
   .faq-grid {
     grid-template-columns: 1fr;
+    gap: 14px;
   }
-  .faq-card,
-  .faq-card.active {
-    grid-column: auto;
+
+  .section-title {
+    margin-bottom: 32px;
   }
-  .faq-content {
+
+  .section-title h2 {
+    font-size: 30px;
+  }
+
+  .faq-question-toggle {
+    min-height: 88px;
+    padding: 18px;
+    gap: 14px;
+  }
+
+  .faq-question-text {
+    font-size: 15px;
+  }
+
+  .faq-answer p {
+    padding: 16px 18px 20px;
+  }
+
+  .faq-contact-cta {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 18px;
     padding: 22px;
   }
-  .faq-question {
-    font-size: 16px;
+}
+
+@media (max-width: 420px) {
+  .faq-contact-actions {
+    width: 100%;
+    flex-direction: column;
   }
-  .faq-expand-btn {
-    width: 36px;
-    height: 36px;
+
+  .faq-contact-actions a {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .faq-card {
+    opacity: 1;
+    animation: none;
+  }
+
+  .faq-card,
+  .faq-bg,
+  .faq-question-toggle,
+  .faq-toggle-icon,
+  .faq-answer,
+  .faq-answer p {
+    transition: none;
+  }
+
+  .faq-card.active .faq-toggle-icon,
+  .faq-card:not(.active) .faq-question-toggle:hover .faq-toggle-icon {
+    transform: none;
+  }
+
+  .faq-contact-actions a {
+    transition: none;
+  }
+
+  .faq-contact-actions a:hover {
+    transform: none;
   }
 }

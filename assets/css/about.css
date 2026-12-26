@@ -3,7 +3,7 @@
 ======================================*/
 
 .about-section {
-  padding: 50px 0;
+  padding: var(--section-space-standard) 0;
   background: #f8f9fa;
 }
 
@@ -12,7 +12,7 @@
 .about-intro {
   max-width: 850px;
 
-  margin: 0 auto 80px;
+  margin: 0 auto 3rem;
 
   text-align: center;
 }
@@ -62,7 +62,7 @@
 .story-header {
   text-align: center;
 
-  margin-bottom: 55px;
+  margin-bottom: 2.5rem;
 }
 
 .story-header h3 {
@@ -144,10 +144,6 @@
 }
 
 @media (max-width: 768px) {
-  .about-section {
-    padding: 40px 0;
-  }
-
   .about-intro h2 {
     font-size: 34px;
   }

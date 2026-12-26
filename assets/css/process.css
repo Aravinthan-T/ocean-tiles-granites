@@ -1,5 +1,5 @@
 .process-section {
-  padding: 50px 0;
+  padding: var(--section-space-standard) 0;
   background: #fafafa;
 }
 
@@ -7,6 +7,13 @@
   margin: 20px 0 40px;
 
   font-size: 42px;
+}
+
+.process-section > .container > .row > .col-lg-7 > img {
+  width: 100%;
+  max-height: 440px;
+  object-fit: cover;
+  object-position: center;
 }
 
 .process-line {
@@ -65,7 +72,8 @@
   flex-shrink: 0;
 }
 
-.step h4 {
+.step h3 {
+  font-size: 1.5rem;
   margin-bottom: 10px;
 }
 

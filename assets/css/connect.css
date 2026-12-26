@@ -1,0 +1,239 @@
+.project-enquiry-section {
+  padding: var(--section-space-compact) 0;
+  background: var(--light);
+}
+
+.project-enquiry-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  align-items: center;
+  gap: clamp(32px, 6vw, 76px);
+}
+
+.project-enquiry-copy h2,
+.visit-heading h2 {
+  margin: 0 0 16px;
+  color: var(--black);
+  font-size: clamp(1.9rem, 3.2vw, 2.6rem);
+}
+
+.project-enquiry-copy p,
+.visit-heading p {
+  margin: 0;
+  color: var(--text);
+  line-height: 1.8;
+}
+
+.project-call-link {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 9px;
+  margin-top: 24px;
+  color: var(--primary);
+  font-weight: 600;
+}
+
+.project-call-link:hover,
+.visit-phone-link:hover {
+  color: #876812;
+}
+
+.project-call-link:focus-visible {
+  outline: 3px solid var(--secondary);
+  outline-offset: 3px;
+}
+
+.project-enquiry-form {
+  display: grid;
+  gap: 12px;
+  padding: clamp(22px, 4vw, 34px);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: var(--white);
+  box-shadow: var(--shadow);
+}
+
+.project-enquiry-form label {
+  margin-top: 4px;
+  color: var(--black);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.project-enquiry-form label span {
+  color: var(--text);
+  font-weight: 400;
+}
+
+.project-enquiry-form select,
+.project-enquiry-form textarea {
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 14px;
+  border: 1px solid #cfd4dc;
+  border-radius: 9px;
+  background: var(--white);
+  color: var(--black);
+  font: inherit;
+}
+
+.project-enquiry-form textarea {
+  min-height: 112px;
+  resize: vertical;
+}
+
+.project-enquiry-form select:focus-visible,
+.project-enquiry-form textarea:focus-visible {
+  outline: 3px solid rgba(201, 162, 39, 0.36);
+  border-color: var(--secondary);
+}
+
+.project-submit {
+  display: inline-flex;
+  min-height: 48px;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  margin-top: 6px;
+  padding: 12px 18px;
+  border: 1px solid var(--secondary);
+  border-radius: 999px;
+  background: var(--secondary);
+  color: var(--white);
+  font: inherit;
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    transform 0.25s ease;
+}
+
+.project-submit:hover {
+  transform: translateY(-2px);
+  border-color: var(--primary);
+  background: var(--primary);
+}
+
+.project-submit:focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: 3px;
+}
+
+.project-form-note {
+  margin: 0;
+  color: var(--text);
+  font-size: 0.78rem;
+  line-height: 1.6;
+}
+
+.visit-showroom-section {
+  padding: var(--section-space-compact) 0;
+  background: var(--white);
+}
+
+.visit-heading {
+  margin-bottom: 30px;
+  text-align: center;
+}
+
+.visit-heading h2 {
+  margin-bottom: 8px;
+}
+
+.visit-showroom-layout {
+  display: grid;
+  grid-template-columns: minmax(260px, 0.75fr) minmax(0, 1.25fr);
+  gap: 28px;
+  align-items: stretch;
+}
+
+.visit-details {
+  padding: clamp(22px, 4vw, 32px);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--light);
+}
+
+.visit-details h3 {
+  margin: 0 0 14px;
+  color: var(--black);
+  font-size: 1.2rem;
+}
+
+.visit-details address {
+  margin-bottom: 20px;
+  color: var(--text);
+  font-style: normal;
+  line-height: 1.8;
+}
+
+.visit-hours {
+  margin: 0 0 22px;
+}
+
+.visit-hours div {
+  display: grid;
+  gap: 5px;
+}
+
+.visit-hours dt {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--black);
+  font-size: 0.9rem;
+}
+
+.visit-hours dd {
+  margin: 0 0 0 25px;
+  color: var(--text);
+  font-size: 0.9rem;
+}
+
+.visit-actions {
+  display: grid;
+  gap: 12px;
+}
+
+.visit-phone-link {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: var(--primary);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.visit-map {
+  width: 100%;
+  min-height: 360px;
+  border: 0;
+  border-radius: 16px;
+}
+
+@media (max-width: 767px) {
+  .project-enquiry-layout,
+  .visit-showroom-layout {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .visit-map {
+    min-height: 300px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-submit {
+    transition: none;
+  }
+
+  .project-submit:hover {
+    transform: none;
+  }
+}

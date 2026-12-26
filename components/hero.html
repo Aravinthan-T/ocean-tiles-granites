@@ -1,40 +1,78 @@
 <section id="home" class="hero-section">
-  <div class="hero-slider" id="heroSlides">
-    <div class="hero-slide active">
+  <div
+    class="hero-slider"
+    id="heroSlides"
+    role="region"
+    aria-roledescription="carousel"
+    aria-label="Ocean Tiles and Granites showroom highlights"
+  >
+    <div
+      class="hero-slide active"
+      role="group"
+      aria-roledescription="slide"
+      aria-label="1 of 4"
+      aria-hidden="false"
+    >
       <img
-        src="assets/images/hero/showroom.JPG"
+        src="assets/images/hero/showroom-2400.jpg"
+        srcset="assets/images/hero/showroom-1440.jpg 1440w, assets/images/hero/showroom-2400.jpg 2400w"
+        sizes="100vw"
         alt="Ocean Tiles and Granites Showroom"
         fetchpriority="high"
         loading="eager"
-        width="1920"
-        height="1080"
+        width="2400"
+        height="1600"
       />
     </div>
-    <div class="hero-slide">
+    <div
+      class="hero-slide"
+      role="group"
+      aria-roledescription="slide"
+      aria-label="2 of 4"
+      aria-hidden="true"
+    >
       <img
-        src="assets/images/hero/opening-ceremony.JPG"
+        src="assets/images/hero/opening-ceremony-2400.jpg"
+        srcset="assets/images/hero/opening-ceremony-1440.jpg 1440w, assets/images/hero/opening-ceremony-2400.jpg 2400w"
+        sizes="100vw"
         alt="Grand Opening Ceremony"
         loading="lazy"
-        width="1920"
-        height="1080"
+        width="2400"
+        height="1600"
       />
     </div>
-    <div class="hero-slide">
+    <div
+      class="hero-slide"
+      role="group"
+      aria-roledescription="slide"
+      aria-label="3 of 4"
+      aria-hidden="true"
+    >
       <img
-        src="assets/images/hero/interior.JPG"
+        src="assets/images/hero/interior-2400.jpg"
+        srcset="assets/images/hero/interior-1440.jpg 1440w, assets/images/hero/interior-2400.jpg 2400w"
+        sizes="100vw"
         alt="Showroom Interior"
         loading="lazy"
-        width="1920"
-        height="1080"
+        width="2400"
+        height="1600"
       />
     </div>
-    <div class="hero-slide">
+    <div
+      class="hero-slide"
+      role="group"
+      aria-roledescription="slide"
+      aria-label="4 of 4"
+      aria-hidden="true"
+    >
       <img
-        src="assets/images/hero/kitchen.JPG"
-        alt="Premium Granite Collection"
+        src="assets/images/hero/kitchen-2400.jpg"
+        srcset="assets/images/hero/kitchen-1440.jpg 1440w, assets/images/hero/kitchen-2400.jpg 2400w"
+        sizes="100vw"
+        alt="Modular kitchen interior"
         loading="lazy"
-        width="1920"
-        height="1080"
+        width="2400"
+        height="1600"
       />
     </div>
 
@@ -50,10 +88,32 @@
       </p>
       <div class="hero-buttons">
         <a href="#products" class="hero-btn primary">Explore Products</a>
+        <a
+          href="https://wa.me/919087778795?text=Hello%2C%20I%27d%20like%20to%20enquire%20about%20your%20products."
+          class="hero-btn secondary"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Enquire on WhatsApp (opens in a new tab)"
+        >
+          <i class="bi bi-whatsapp" aria-hidden="true"></i>
+          WhatsApp Us
+        </a>
+        <a class="hero-btn tertiary" href="tel:+919087778795">
+          <i class="bi bi-telephone" aria-hidden="true"></i>
+          Call Showroom
+        </a>
       </div>
     </div>
 
     <div class="hero-indicators" role="group" aria-label="Hero slide controls">
+      <button
+        class="hero-autoplay-toggle"
+        type="button"
+        aria-label="Pause automatic slide changes"
+        aria-pressed="false"
+      >
+        <i class="bi bi-pause-fill" aria-hidden="true"></i>
+      </button>
       <button
         class="hero-indicator active"
         type="button"

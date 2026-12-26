@@ -9,20 +9,60 @@
       </p>
     </div>
 
-    <div class="product-tabs">
-      <button class="product-tab active" data-tab="tiles">
+    <div
+      class="product-tabs"
+      role="tablist"
+      aria-label="Product categories"
+    >
+      <button
+        class="product-tab active"
+        id="product-tab-tiles"
+        type="button"
+        role="tab"
+        aria-selected="true"
+        aria-controls="product-panel-tiles"
+        tabindex="0"
+        data-tab="tiles"
+      >
         <i class="bi bi-grid-3x3-gap-fill"></i>
         <span>Tiles</span>
       </button>
-      <button class="product-tab" data-tab="granite">
+      <button
+        class="product-tab"
+        id="product-tab-granite"
+        type="button"
+        role="tab"
+        aria-selected="false"
+        aria-controls="product-panel-granite"
+        tabindex="-1"
+        data-tab="granite"
+      >
         <i class="bi bi-hexagon-fill"></i>
         <span>Granite</span>
       </button>
-      <button class="product-tab" data-tab="ceramic">
+      <button
+        class="product-tab"
+        id="product-tab-ceramic"
+        type="button"
+        role="tab"
+        aria-selected="false"
+        aria-controls="product-panel-ceramic"
+        tabindex="-1"
+        data-tab="ceramic"
+      >
         <i class="bi bi-droplet-fill"></i>
         <span>Ceramic</span>
       </button>
-      <button class="product-tab" data-tab="kitchen">
+      <button
+        class="product-tab"
+        id="product-tab-kitchen"
+        type="button"
+        role="tab"
+        aria-selected="false"
+        aria-controls="product-panel-kitchen"
+        tabindex="-1"
+        data-tab="kitchen"
+      >
         <i class="bi bi-house-gear-fill"></i>
         <span>Kitchen</span>
       </button>
@@ -30,7 +70,15 @@
 
     <div class="product-showcase">
       <!-- TILES -->
-      <div class="product-panel active" data-panel="tiles">
+      <div
+        class="product-panel active"
+        id="product-panel-tiles"
+        role="tabpanel"
+        aria-labelledby="product-tab-tiles"
+        aria-hidden="false"
+        tabindex="0"
+        data-panel="tiles"
+      >
         <div class="row align-items-center g-5">
           <div class="col-lg-5">
             <span class="panel-label">01 — Tiles</span>
@@ -55,6 +103,14 @@
                 outdoor use
               </li>
             </ul>
+            <a
+              class="panel-contact"
+              href="https://wa.me/919087778795?text=Hello%2C%20I%27m%20interested%20in%20your%20tile%20collection.%20Could%20you%20help%20me%20with%20options%20and%20availability%3F"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Ask about tiles <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
+            </a>
           </div>
           <div class="col-lg-7">
             <div class="panel-image">
@@ -79,10 +135,18 @@
                 />
               </div>
 
-              <button class="panel-nav panel-prev" aria-label="Previous image">
+              <button
+                class="panel-nav panel-prev"
+                type="button"
+                aria-label="Previous image"
+              >
                 <i class="bi bi-chevron-left"></i>
               </button>
-              <button class="panel-nav panel-next" aria-label="Next image">
+              <button
+                class="panel-nav panel-next"
+                type="button"
+                aria-label="Next image"
+              >
                 <i class="bi bi-chevron-right"></i>
               </button>
             </div>
@@ -91,7 +155,15 @@
       </div>
 
       <!-- GRANITE -->
-      <div class="product-panel" data-panel="granite">
+      <div
+        class="product-panel"
+        id="product-panel-granite"
+        role="tabpanel"
+        aria-labelledby="product-tab-granite"
+        aria-hidden="true"
+        tabindex="0"
+        data-panel="granite"
+      >
         <div class="row align-items-center g-5">
           <div class="col-lg-5">
             <span class="panel-label">02 — Granite</span>
@@ -113,6 +185,14 @@
                 options
               </li>
             </ul>
+            <a
+              class="panel-contact"
+              href="https://wa.me/919087778795?text=Hello%2C%20I%27m%20interested%20in%20your%20granite%20collection.%20Could%20you%20help%20me%20with%20options%20and%20availability%3F"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Ask about granite <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
+            </a>
           </div>
           <div class="col-lg-7">
             <div class="panel-image">
@@ -137,10 +217,18 @@
                 />
               </div>
 
-              <button class="panel-nav panel-prev" aria-label="Previous image">
+              <button
+                class="panel-nav panel-prev"
+                type="button"
+                aria-label="Previous image"
+              >
                 <i class="bi bi-chevron-left"></i>
               </button>
-              <button class="panel-nav panel-next" aria-label="Next image">
+              <button
+                class="panel-nav panel-next"
+                type="button"
+                aria-label="Next image"
+              >
                 <i class="bi bi-chevron-right"></i>
               </button>
             </div>
@@ -149,7 +237,15 @@
       </div>
 
       <!-- CERAMIC -->
-      <div class="product-panel" data-panel="ceramic">
+      <div
+        class="product-panel"
+        id="product-panel-ceramic"
+        role="tabpanel"
+        aria-labelledby="product-tab-ceramic"
+        aria-hidden="true"
+        tabindex="0"
+        data-panel="ceramic"
+      >
         <div class="row align-items-center g-5">
           <div class="col-lg-5">
             <span class="panel-label">03 — Ceramic</span>
@@ -172,6 +268,14 @@
                 range
               </li>
             </ul>
+            <a
+              class="panel-contact"
+              href="https://wa.me/919087778795?text=Hello%2C%20I%27m%20interested%20in%20your%20ceramic%20and%20sanitaryware%20collection.%20Could%20you%20help%20me%20with%20options%20and%20availability%3F"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Ask about ceramic <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
+            </a>
           </div>
           <div class="col-lg-7">
             <div class="panel-image">
@@ -216,10 +320,18 @@
                 />
               </div>
 
-              <button class="panel-nav panel-prev" aria-label="Previous image">
+              <button
+                class="panel-nav panel-prev"
+                type="button"
+                aria-label="Previous image"
+              >
                 <i class="bi bi-chevron-left"></i>
               </button>
-              <button class="panel-nav panel-next" aria-label="Next image">
+              <button
+                class="panel-nav panel-next"
+                type="button"
+                aria-label="Next image"
+              >
                 <i class="bi bi-chevron-right"></i>
               </button>
             </div>
@@ -228,7 +340,15 @@
       </div>
 
       <!-- KITCHEN -->
-      <div class="product-panel" data-panel="kitchen">
+      <div
+        class="product-panel"
+        id="product-panel-kitchen"
+        role="tabpanel"
+        aria-labelledby="product-tab-kitchen"
+        aria-hidden="true"
+        tabindex="0"
+        data-panel="kitchen"
+      >
         <div class="row align-items-center g-5">
           <div class="col-lg-5">
             <span class="panel-label">04 — Kitchen</span>
@@ -251,6 +371,14 @@
                 consultation
               </li>
             </ul>
+            <a
+              class="panel-contact"
+              href="https://wa.me/919087778795?text=Hello%2C%20I%27m%20interested%20in%20your%20modular%20kitchen%20solutions.%20Could%20you%20help%20me%20with%20options%20and%20availability%3F"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Ask about kitchens <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
+            </a>
           </div>
           <div class="col-lg-7">
             <div class="panel-image">
@@ -275,10 +403,18 @@
                 />
               </div>
 
-              <button class="panel-nav panel-prev" aria-label="Previous image">
+              <button
+                class="panel-nav panel-prev"
+                type="button"
+                aria-label="Previous image"
+              >
                 <i class="bi bi-chevron-left"></i>
               </button>
-              <button class="panel-nav panel-next" aria-label="Next image">
+              <button
+                class="panel-nav panel-next"
+                type="button"
+                aria-label="Next image"
+              >
                 <i class="bi bi-chevron-right"></i>
               </button>
             </div>
