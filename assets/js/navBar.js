@@ -1,6 +1,7 @@
 let navbarEntranceCleanup;
 let navbarScrollspyCleanup;
 let navbarAutoCloseCleanup;
+let navbarNavigationLock = null;
 
 function initNavbarEntrance() {
   navbarEntranceCleanup?.();
@@ -31,7 +32,9 @@ function initNavbarAutoClose() {
   navbarAutoCloseCleanup?.();
   navbarAutoCloseCleanup = undefined;
 
+  const navbar = document.querySelector(".navbar");
   const navbarMenu = document.getElementById("navbarMenu");
+  const toggle = document.querySelector(".navbar-toggler");
   if (!navbarMenu || !window.bootstrap?.Collapse) return;
 
   const navLinks = navbarMenu.querySelectorAll(
@@ -45,14 +48,127 @@ function initNavbarAutoClose() {
     }
   }
 
+  const navLinkHandlers = new Map();
   navLinks.forEach((link) => {
-    link.addEventListener("click", closeMenuOnNavigation);
+    const handler = (event) => {
+      const href = link.getAttribute("href");
+      if (href?.startsWith("#")) {
+        event.preventDefault();
+        closeMenuOnNavigation();
+        navbarNavigationLock = {
+          href,
+          expiresAt: Date.now() + 5000,
+        };
+
+        navLinks.forEach((navLink) => {
+          const active = navLink === link;
+          navLink.classList.toggle("active", active);
+          if (active) {
+            navLink.setAttribute("aria-current", "location");
+          } else {
+            navLink.removeAttribute("aria-current");
+          }
+        });
+
+        window.requestAnimationFrame(() => {
+          const target = document.querySelector(href);
+          if (!target) return;
+
+          const navbarHeight = navbar?.offsetHeight || 84;
+          const top =
+            window.scrollY +
+            target.getBoundingClientRect().top -
+            navbarHeight -
+            16;
+          window.scrollTo({
+            top: Math.max(0, top),
+            behavior: window.matchMedia("(prefers-reduced-motion: reduce)")
+              .matches
+              ? "auto"
+              : "smooth",
+          });
+          history.replaceState(null, "", href);
+
+          window.setTimeout(() => {
+            navLinks.forEach((navLink) => {
+              const active = navLink.getAttribute("href") === href;
+              navLink.classList.toggle("active", active);
+              if (active) {
+                navLink.setAttribute("aria-current", "location");
+              } else {
+                navLink.removeAttribute("aria-current");
+              }
+            });
+            window.dispatchEvent(new Event("scroll"));
+          }, 600);
+        });
+        return;
+      }
+
+      closeMenuOnNavigation();
+    };
+    navLinkHandlers.set(link, handler);
+    link.addEventListener("click", handler);
   });
 
+  function onMenuShown() {
+    toggle?.setAttribute("aria-expanded", "true");
+    const hash = window.location.hash;
+    if (hash?.startsWith("#")) {
+      const target = document.querySelector(hash);
+      if (target) {
+        const targetTop = target.getBoundingClientRect().top;
+        const navHeight = navbar?.offsetHeight || 84;
+        if (targetTop >= -navHeight && targetTop <= navHeight + 120) {
+          navLinks.forEach((link) => {
+            const isActive = link.getAttribute("href") === hash;
+            link.classList.toggle("active", isActive);
+            if (isActive) {
+              link.setAttribute("aria-current", "location");
+            } else {
+              link.removeAttribute("aria-current");
+            }
+          });
+          return;
+        }
+      }
+    }
+    window.dispatchEvent(new Event("scroll"));
+  }
+
+  function onMenuHidden() {
+    toggle?.setAttribute("aria-expanded", "false");
+  }
+
+  function onDocumentKeydown(event) {
+    if (event.key === "Escape" && navbarMenu.classList.contains("show")) {
+      bsCollapse.hide();
+      toggle?.focus();
+    }
+  }
+
+  function onDocumentClick(event) {
+    if (
+      navbarMenu.classList.contains("show") &&
+      !navbar?.contains(event.target)
+    ) {
+      bsCollapse.hide();
+    }
+  }
+
+  navbarMenu.addEventListener("shown.bs.collapse", onMenuShown);
+  navbarMenu.addEventListener("hidden.bs.collapse", onMenuHidden);
+  document.addEventListener("keydown", onDocumentKeydown);
+  document.addEventListener("click", onDocumentClick);
+
   navbarAutoCloseCleanup = () => {
-    navLinks.forEach((link) => {
-      link.removeEventListener("click", closeMenuOnNavigation);
+    navLinkHandlers.forEach((handler, link) => {
+      link.removeEventListener("click", handler);
     });
+    navbarMenu.removeEventListener("shown.bs.collapse", onMenuShown);
+    navbarMenu.removeEventListener("hidden.bs.collapse", onMenuHidden);
+    document.removeEventListener("keydown", onDocumentKeydown);
+    document.removeEventListener("click", onDocumentClick);
     bsCollapse.dispose();
   };
 }
@@ -63,18 +179,6 @@ function initNavbarScrollspy() {
 
   const navbar = document.querySelector(".navbar");
   const navLinks = [...document.querySelectorAll(".navbar-nav .nav-link")];
-  const sections = navLinks
-    .map((link) => link.getAttribute("href"))
-    .filter((href) => href?.startsWith("#"))
-    .map((href) => document.getElementById(href.slice(1)))
-    .filter(Boolean)
-    .sort((first, second) => {
-      const position = first.compareDocumentPosition(second);
-      if (position & Node.DOCUMENT_POSITION_FOLLOWING) return -1;
-      if (position & Node.DOCUMENT_POSITION_PRECEDING) return 1;
-      return 0;
-    });
-
   if (!navbar) {
     console.warn("initNavbarScrollspy: navbar not found");
     return;
@@ -82,6 +186,28 @@ function initNavbarScrollspy() {
 
   const root = document.documentElement;
   const navbarMenu = navbar.querySelector(".navbar-collapse");
+
+  function getSections() {
+    return navLinks
+      .map((link) => {
+        const href = link.getAttribute("href");
+        return href?.startsWith("#")
+          ? document.querySelector(href)
+          : null;
+      })
+      .filter(Boolean)
+      .filter(
+        (section, index, sections) =>
+          sections.indexOf(section) === index,
+      )
+      .sort((first, second) => {
+        const position = first.compareDocumentPosition(second);
+        if (position & Node.DOCUMENT_POSITION_FOLLOWING) return -1;
+        if (position & Node.DOCUMENT_POSITION_PRECEDING) return 1;
+        return 0;
+      });
+  }
+
   function updateNavbarScrollOffset() {
     let navbarHeight = navbar.offsetHeight;
     if (
@@ -127,7 +253,24 @@ function initNavbarScrollspy() {
   function updateScrollState() {
     navbar.classList.toggle("is-scrolled", window.scrollY > 8);
 
-    if (!sections.length || !navLinks.length) return;
+    if (
+      navbarNavigationLock &&
+      Date.now() < navbarNavigationLock.expiresAt
+    ) {
+      const lockedHref = navbarNavigationLock.href;
+      navLinks.forEach((link) => {
+        const isActive = link.getAttribute("href") === lockedHref;
+        link.classList.toggle("active", isActive);
+        if (isActive) {
+          link.setAttribute("aria-current", "location");
+        } else {
+          link.removeAttribute("aria-current");
+        }
+      });
+      return;
+    }
+
+    navbarNavigationLock = null;
 
     const navHeight =
       parseFloat(
@@ -135,13 +278,36 @@ function initNavbarScrollspy() {
           .getComputedStyle(root)
           .getPropertyValue("--navbar-scroll-offset"),
       ) || navbar.offsetHeight;
+
+    const hashHref = window.location.hash;
+    if (hashHref?.startsWith("#")) {
+      const hashTarget = document.querySelector(hashHref);
+      if (hashTarget) {
+        const hashTargetTop = hashTarget.getBoundingClientRect().top;
+        if (hashTargetTop >= -navHeight && hashTargetTop <= navHeight + 120) {
+          navLinks.forEach((link) => {
+            const isActive = link.getAttribute("href") === hashHref;
+            link.classList.toggle("active", isActive);
+            if (isActive) {
+              link.setAttribute("aria-current", "location");
+            } else {
+              link.removeAttribute("aria-current");
+            }
+          });
+          return;
+        }
+      }
+    }
+
+    const sections = getSections();
+    if (!sections.length || !navLinks.length) return;
     const scrollBottom = window.scrollY + window.innerHeight;
     const pageBottom = document.documentElement.scrollHeight;
     const activeSection =
       scrollBottom >= pageBottom - 2
         ? sections[sections.length - 1]
         : sections.reduce((current, section) => {
-            return section.getBoundingClientRect().top <= navHeight
+            return section.getBoundingClientRect().top <= navHeight + 8
               ? section
               : current;
           }, sections[0]);

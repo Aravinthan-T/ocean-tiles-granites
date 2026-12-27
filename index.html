@@ -174,7 +174,7 @@
     <!-- Hero -->
 
     <script src="assets/js/hero.js"></script>
-    <script src="assets/js/navBar.js"></script>
+    <script src="assets/js/navBar.js?v=20261227"></script>
     <script src="assets/js/benefits.js"></script>
     <script src="assets/js/process.js"></script>
     <script src="assets/js/connect.js"></script>
@@ -197,10 +197,6 @@
             () => {
               if (typeof initNavbarEntrance === "function")
                 initNavbarEntrance();
-            },
-            () => {
-              if (typeof initNavbarScrollspy === "function")
-                initNavbarScrollspy();
             },
             () => {
               if (typeof initNavbarAutoClose === "function")
@@ -313,6 +309,9 @@
             }
           });
         });
+
+        if (typeof initNavbarScrollspy === "function")
+          initNavbarScrollspy();
       });
     </script>
   </body>
