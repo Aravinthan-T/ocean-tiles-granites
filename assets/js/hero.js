@@ -8,7 +8,6 @@ function initHeroSlider() {
   const section = slider?.closest(".hero-section");
   const slides = slider ? [...slider.querySelectorAll(".hero-slide")] : [];
   const indicators = slider ? [...slider.querySelectorAll(".hero-indicator")] : [];
-  const autoplayToggle = slider?.querySelector(".hero-autoplay-toggle");
 
   if (!slider || !section || !slides.length) {
     console.warn("initHeroSlider: hero slider or slides not found");
@@ -27,10 +26,8 @@ function initHeroSlider() {
   let outgoingSlide = -1;
   let entrancePlayed = false;
   let slideRequestId = 0;
-  let manuallyPaused = false;
   let pointerOver = false;
   let focusWithin = false;
-  let focusResumeOverride = false;
 
   if (currentSlide < 0) currentSlide = 0;
 
@@ -176,14 +173,12 @@ function initHeroSlider() {
 
   function startAutoplay() {
     clearAutoplay();
-    updateAutoplayControl();
     const autoplayBlocked =
       slides.length < 2 ||
       reducedMotion.matches ||
       document.hidden ||
-      manuallyPaused ||
       pointerOver ||
-      (focusWithin && !focusResumeOverride);
+      focusWithin;
     slider.classList.toggle("is-autoplay-paused", autoplayBlocked);
 
     if (autoplayBlocked) {
@@ -193,32 +188,6 @@ function initHeroSlider() {
     autoplayTimer = window.setInterval(() => {
       goToSlide((currentSlide + 1) % slides.length);
     }, interval);
-  }
-
-  function updateAutoplayControl() {
-    if (!autoplayToggle) return;
-
-    const disabledByMotion = reducedMotion.matches;
-    autoplayToggle.disabled = disabledByMotion;
-    autoplayToggle.setAttribute(
-      "aria-label",
-      disabledByMotion
-        ? "Automatic slide changes are disabled by your motion preference"
-        : manuallyPaused
-          ? "Resume automatic slide changes"
-          : "Pause automatic slide changes",
-    );
-    autoplayToggle.setAttribute("aria-pressed", String(manuallyPaused));
-
-    const icon = autoplayToggle.querySelector("i");
-    icon?.classList.toggle("bi-play-fill", manuallyPaused);
-    icon?.classList.toggle("bi-pause-fill", !manuallyPaused);
-  }
-
-  function onAutoplayToggle() {
-    manuallyPaused = !manuallyPaused;
-    focusResumeOverride = focusWithin && !manuallyPaused;
-    startAutoplay();
   }
 
   function onPointerEnter() {
@@ -233,7 +202,6 @@ function initHeroSlider() {
 
   function onFocusIn() {
     focusWithin = true;
-    focusResumeOverride = false;
     clearAutoplay();
   }
 
@@ -241,7 +209,6 @@ function initHeroSlider() {
     focusWithin = Boolean(
       event.relatedTarget && slider.contains(event.relatedTarget),
     );
-    if (!focusWithin) focusResumeOverride = false;
     startAutoplay();
   }
 
@@ -386,11 +353,9 @@ function initHeroSlider() {
 
   function onMotionPreferenceChange() {
     if (reducedMotion.matches && outgoingSlide >= 0) settleTransition();
-    updateAutoplayControl();
     startAutoplay();
   }
 
-  autoplayToggle?.addEventListener("click", onAutoplayToggle);
   slider.addEventListener("pointerenter", onPointerEnter);
   slider.addEventListener("pointerleave", onPointerLeave);
   slider.addEventListener("focusin", onFocusIn);
@@ -417,7 +382,6 @@ function initHeroSlider() {
       });
     }
     reducedMotion.removeEventListener("change", onMotionPreferenceChange);
-    autoplayToggle?.removeEventListener("click", onAutoplayToggle);
     slider.removeEventListener("pointerenter", onPointerEnter);
     slider.removeEventListener("pointerleave", onPointerLeave);
     slider.removeEventListener("focusin", onFocusIn);
