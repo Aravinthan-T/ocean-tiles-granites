@@ -103,14 +103,9 @@
                 outdoor use
               </li>
             </ul>
-            <a
-              class="panel-contact"
-              href="https://wa.me/919087778795?text=Hello%2C%20I%27m%20interested%20in%20your%20tile%20collection.%20Could%20you%20help%20me%20with%20options%20and%20availability%3F"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Ask about tiles <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
-            </a>
+            <button class="panel-contact" type="button">
+              Explore More Tiles <i class="bi bi-arrow-right" aria-hidden="true"></i>
+            </button>
           </div>
           <div class="col-lg-7">
             <div class="panel-image">
@@ -185,14 +180,9 @@
                 options
               </li>
             </ul>
-            <a
-              class="panel-contact"
-              href="https://wa.me/919087778795?text=Hello%2C%20I%27m%20interested%20in%20your%20granite%20collection.%20Could%20you%20help%20me%20with%20options%20and%20availability%3F"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Ask about granite <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
-            </a>
+            <button class="panel-contact" type="button">
+              Explore More Granite <i class="bi bi-arrow-right" aria-hidden="true"></i>
+            </button>
           </div>
           <div class="col-lg-7">
             <div class="panel-image">
@@ -268,14 +258,9 @@
                 range
               </li>
             </ul>
-            <a
-              class="panel-contact"
-              href="https://wa.me/919087778795?text=Hello%2C%20I%27m%20interested%20in%20your%20ceramic%20and%20sanitaryware%20collection.%20Could%20you%20help%20me%20with%20options%20and%20availability%3F"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Ask about ceramic <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
-            </a>
+            <button class="panel-contact" type="button">
+              Explore More Ceramic <i class="bi bi-arrow-right" aria-hidden="true"></i>
+            </button>
           </div>
           <div class="col-lg-7">
             <div class="panel-image">
@@ -371,14 +356,9 @@
                 consultation
               </li>
             </ul>
-            <a
-              class="panel-contact"
-              href="https://wa.me/919087778795?text=Hello%2C%20I%27m%20interested%20in%20your%20modular%20kitchen%20solutions.%20Could%20you%20help%20me%20with%20options%20and%20availability%3F"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Ask about kitchens <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
-            </a>
+            <button class="panel-contact" type="button">
+              Explore More Kitchen <i class="bi bi-arrow-right" aria-hidden="true"></i>
+            </button>
           </div>
           <div class="col-lg-7">
             <div class="panel-image">
@@ -423,4 +403,45 @@
       </div>
     </div>
   </div>
+
+  <dialog class="product-gallery-dialog" aria-labelledby="product-gallery-title">
+    <header class="product-gallery-header">
+      <div class="product-gallery-heading">
+        <span class="product-gallery-eyebrow">Explore the collection</span>
+        <h2 id="product-gallery-title">Product collection</h2>
+        <p class="product-gallery-count" aria-live="polite" aria-atomic="true"></p>
+      </div>
+      <button
+        class="product-gallery-close"
+        type="button"
+        aria-label="Close image gallery"
+      >
+        <i class="bi bi-x-lg" aria-hidden="true"></i>
+      </button>
+    </header>
+
+    <div class="product-gallery-stage">
+      <img class="product-gallery-image" alt="" />
+      <button
+        class="product-gallery-nav product-gallery-prev"
+        type="button"
+        aria-label="Previous image"
+      >
+        <i class="bi bi-chevron-left" aria-hidden="true"></i>
+      </button>
+      <button
+        class="product-gallery-nav product-gallery-next"
+        type="button"
+        aria-label="Next image"
+      >
+        <i class="bi bi-chevron-right" aria-hidden="true"></i>
+      </button>
+    </div>
+
+    <div
+      class="product-gallery-thumbnails"
+      role="group"
+      aria-label="Choose an image from this collection"
+    ></div>
+  </dialog>
 </section>
