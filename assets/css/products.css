@@ -441,7 +441,12 @@
   }
 
   .section-header h2 {
-    font-size: 30px;
+    font-size: clamp(1.125rem, 4.6vw, 1.25rem);
+    line-height: 1.35;
+  }
+
+  .product-panel h3 {
+    font-size: var(--mobile-card-heading);
   }
 
   .product-tabs {

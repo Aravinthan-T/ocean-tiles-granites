@@ -24,6 +24,8 @@
   );
   --section-space-standard: clamp(3rem, 5.5vw, 5rem);
   --section-space-compact: clamp(2.5rem, 4.5vw, 4rem);
+  --mobile-section-heading: clamp(1.3rem, 5.6vw, 1.5rem);
+  --mobile-card-heading: clamp(1.05rem, 4.6vw, 1.25rem);
 
   --transition: all 0.3s ease;
 }

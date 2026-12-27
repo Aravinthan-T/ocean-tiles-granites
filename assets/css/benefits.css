@@ -74,3 +74,20 @@
 .benefit-card p {
   color: #666;
 }
+
+@media (max-width: 768px) {
+  .section-tag {
+    padding: 5px 12px;
+    font-size: 11px;
+    letter-spacing: 1px;
+  }
+
+  .section-header h2 {
+    font-size: clamp(1.125rem, 4.6vw, 1.25rem);
+    line-height: 1.35;
+  }
+
+  .benefit-card h3 {
+    font-size: var(--mobile-card-heading);
+  }
+}

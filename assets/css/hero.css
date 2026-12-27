@@ -280,7 +280,12 @@
   }
 
   .hero-content h1 {
-    font-size: 36px;
+    font-size: clamp(1.5rem, 6vw, 2rem);
+  }
+
+  .hero-tag {
+    font-size: 11px;
+    letter-spacing: 1.2px;
   }
 
   .hero-content p {
@@ -323,7 +328,7 @@
 
 @media (max-width: 480px) {
   .hero-content h1 {
-    font-size: 30px;
+    font-size: clamp(1.5rem, 6.2vw, 1.75rem);
   }
 
   .hero-tag {

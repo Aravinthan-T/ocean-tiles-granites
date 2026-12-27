@@ -145,11 +145,15 @@
 
 @media (max-width: 768px) {
   .about-intro h2 {
-    font-size: 34px;
+    font-size: var(--mobile-section-heading);
   }
 
   .story-header h3 {
-    font-size: 28px;
+    font-size: var(--mobile-card-heading);
+  }
+
+  .legacy-node h4 {
+    font-size: var(--mobile-card-heading);
   }
 
   .legacy-node {
@@ -158,15 +162,17 @@
 }
 
 @media (max-width: 576px) {
-  .about-intro h2 {
-    font-size: 30px;
-  }
-
   .about-intro p {
     font-size: 15px;
   }
 
   .legacy-tagline {
-    font-size: 20px;
+    font-size: var(--mobile-card-heading);
+  }
+
+  .about-eyebrow {
+    padding: 6px 14px;
+    font-size: 11px;
+    letter-spacing: 1px;
   }
 }

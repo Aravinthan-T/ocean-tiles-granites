@@ -48,6 +48,12 @@
   transform: scale(1.12);
 }
 
+@media (max-width: 768px) {
+  .brands-section h2 {
+    font-size: var(--mobile-section-heading);
+  }
+}
+
 @keyframes scrollBrands {
   from {
     transform: translateX(0);

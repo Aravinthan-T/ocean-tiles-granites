@@ -100,7 +100,7 @@ performance, accessibility, and usability.
 
 ## Reference inspiration
 
-- Use [21st.dev](https://21st.dev) and [GSAP's official documentation and
+- Use [GSAP's official documentation and
   examples](https://gsap.com/docs/) for visual and technical inspiration.
 - Adapt useful ideas to this project's HTML, CSS, and Vanilla JavaScript
   architecture; do not copy framework-specific implementations directly.
