@@ -11,8 +11,26 @@ function initProductImageSliders() {
     const dots = container.querySelectorAll(".panel-dot");
     const prevBtn = container.querySelector(".panel-prev");
     const nextBtn = container.querySelector(".panel-next");
-    let counter = container.querySelector(".panel-image-count");
 
+    let current = slides.findIndex((slide) =>
+      slide.classList.contains("active"),
+    );
+    if (current < 0) current = 0;
+
+    slides.forEach((slide, index) => {
+      slide.setAttribute("aria-hidden", String(index !== current));
+    });
+
+    if (container.closest(".product-panel.active")) {
+      loadProductImage(slides[current]?.querySelector("img"));
+    }
+
+    if (slides.length <= 1) {
+      container.classList.add("single-slide");
+      return;
+    }
+
+    let counter = container.querySelector(".panel-image-count");
     if (!counter) {
       counter = document.createElement("span");
       counter.className = "panel-image-count";
@@ -21,11 +39,6 @@ function initProductImageSliders() {
       counter.setAttribute("aria-atomic", "true");
       container.appendChild(counter);
     }
-
-    let current = slides.findIndex((slide) =>
-      slide.classList.contains("active"),
-    );
-    if (current < 0) current = 0;
 
     function updateSlideState() {
       slides.forEach((slide, index) => {
@@ -44,15 +57,6 @@ function initProductImageSliders() {
     }
 
     updateSlideState();
-
-    if (slides.length <= 1) {
-      container.classList.add("single-slide");
-      return; // nothing to navigate, leave the single image as-is
-    }
-
-    if (container.closest(".product-panel.active")) {
-      loadProductImage(slides[current].querySelector("img"));
-    }
 
     function goTo(index) {
       slides[current].classList.remove("active");
@@ -145,7 +149,11 @@ function initProductGallery() {
   }
 
   function openGallery(panel) {
-    images = [...panel.querySelectorAll(".panel-slide img")];
+    images = [
+      ...panel.querySelectorAll(
+        ".panel-slide img, .product-gallery-assets img",
+      ),
+    ];
     if (!images.length) {
       console.warn("initProductGallery: no images found for product panel");
       return;
